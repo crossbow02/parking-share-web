@@ -38,7 +38,7 @@
     return (S.fl || 'B2,B3,B4').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
   }
 
-  var VERSION = '2026.11.17-3';
+  var VERSION = '2026.11.23-1';
 
   // 집: "집 B3" / 외부: "야외" (캘린더 제목과 같은 규칙)
   function label(o) {
