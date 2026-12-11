@@ -8,9 +8,12 @@
   var S = load() || {};
 
   // 링크로 설정 전달: ?u=...&t=...&who=...&rule=...  (배우자 폰 설정용). 적용 후 주소창에서 제거
+  // 일부만 보내도 됨 (예: ?rule=0-19:B2 → 기본 층 규칙만 바꾸고 나머지 설정은 유지)
   var q = new URLSearchParams(location.search);
-  if (q.get('u') || q.get('t')) {
-    ['u', 't', 'who', 'fl', 'rad', 'rule'].forEach(function (k) { if (q.get(k)) S[k] = q.get(k); });
+  var LINK_KEYS = ['u', 't', 'who', 'fl', 'rad', 'rule'];
+  if (LINK_KEYS.some(function (k) { return q.has(k); })) {
+    LINK_KEYS.forEach(function (k) { if (q.get(k)) S[k] = q.get(k); });
+    var linkApplied = true;
     save(S);
     history.replaceState(null, '', location.pathname);
   }
@@ -60,7 +63,7 @@
     return '';
   }
 
-  var VERSION = '2026.12.11-1';
+  var VERSION = '2026.12.11-2';
 
   // 집: "집 B3" / 외부: "야외" (캘린더 제목과 같은 규칙)
   function label(o) {
@@ -325,6 +328,7 @@
   function start() {
     if (!S.u || !S.t) { openSetup(); return; }
     render(); // 폰에 기억해 둔 기록을 즉시 표시
+    if (linkApplied && S.rule) setTimeout(function () { alert('✓ 기본 층 규칙 적용됨: ' + S.rule); }, 300);
     if (window.PARK_AUTO) run(); // 입력용: 바로 기록 (저장 응답에 최신 목록이 실려 옴)
     else refresh();              // 조회용: 최신 목록만 한 번 불러옴
   }
