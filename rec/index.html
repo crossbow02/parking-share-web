@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1a73e8">
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-192.png">
-<link rel="stylesheet" href="../style.css?v=2026.11.23-1">
+<link rel="stylesheet" href="../style.css?v=2026.12.11-1">
 </head>
 <body>
 <h1>🚗 주차 기록 중</h1>
@@ -33,6 +33,7 @@
     <div class="mut" style="margin-top:10px">층 입력 / 수정</div>
     <div class="floors small" id="lastFloors"></div>
   </div>
+  <div class="mut" id="lastNote"></div>
   <a class="btn sec" id="lastMap" target="_blank" rel="noopener">지도에서 보기</a>
 </div>
 
@@ -52,6 +53,8 @@
   <label>내 이름 (예: 남편)</label><input id="who">
   <label>층 목록 (쉼표 구분)</label><input id="fl">
   <label>집 반경(m)</label><input id="rad" inputmode="numeric">
+  <label>시간대별 기본 층 (집 근처에서 층을 안 눌러도 이 층으로 저장)</label><input id="rule" placeholder="예: 0-19:B2  또는  ~19:B2, 19~:B3" autocapitalize="off">
+  <div class="mut">비워 두면 기본 층 없음. 이 폰에만 적용돼요.</div>
   <button class="sec" id="setHome">현재 위치를 집으로 설정</button>
   <div class="mut" id="homeInfo"></div>
   <button id="save">저장</button>
@@ -59,6 +62,6 @@
 
 <script>window.PARK_AUTO=true;window.PARK_SW='../sw.js';</script>
 <div class="mut" id="ver" style="text-align:center;margin-top:16px"></div>
-<script src="../app.js?v=2026.11.23-1"></script>
+<script src="../app.js?v=2026.12.11-1"></script>
 </body>
 </html>
